@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdulrahman Alotaibi | Professional Portfolio</title>
+  <style>
+    :root {
+      --primary: #12355b;
+      --secondary: #2f6690;
+      --accent: #d9b44a;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #64748b;
+      --line: #d9e2ec;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: var(--secondary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .cover {
+      min-height: 90vh;
+      display: grid;
+      align-items: center;
+      background: linear-gradient(135deg, var(--primary), #0b1f36);
+      color: #fff;
+      padding: 70px;
+      border-radius: 28px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 55px solid rgba(255, 255, 255, 0.06);
+      right: -120px;
+      top: -90px;
+    }
+
+    .cover-content { position: relative; z-index: 1; max-width: 760px; }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 56px;
+      line-height: 1.05;
+      margin: 0 0 18px;
+    }
+
+    .subtitle {
+      font-size: 22px;
+      color: #dbeafe;
+      margin-bottom: 30px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 35px;
+    }
+
+    .contact-item {
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 34px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 22px;
+      color: var(--primary);
+      font-size: 28px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 8px;
+      height: 34px;
+      background: var(--accent);
+      border-radius: 100px;
+      display: inline-block;
+    }
+
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .toc a {
+      display: block;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-weight: 700;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .highlight-card {
+      padding: 20px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+    }
+
+    .highlight-card strong {
+      display: block;
+      font-size: 28px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .timeline-item, .entry {
+      border-left: 4px solid var(--secondary);
+      padding: 2px 0 18px 18px;
+      margin-bottom: 18px;
+    }
+
+    .timeline-item h3, .entry h3 { margin: 0 0 4px; color: var(--primary); }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+
+    ul { padding-left: 22px; margin-top: 8px; }
+    li { margin-bottom: 6px; }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      background: #eef6ff;
+      color: var(--primary);
+      border: 1px solid #cfe8ff;
+      padding: 8px 12px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .note {
+      background: #fff8e1;
+      border: 1px solid #f2d16b;
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: #614700;
+      margin-top: 16px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 0 16px;
+      font-size: 14px;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .section, .cover { box-shadow: none; border-radius: 0; page-break-inside: avoid; }
+      .cover { min-height: auto; }
+      a { color: inherit; text-decoration: none; }
+    }
+
+    @media (max-width: 680px) {
+      .page { padding: 14px; }
+      .cover { padding: 42px 26px; border-radius: 20px; }
+      h1 { font-size: 40px; }
+      .subtitle { font-size: 18px; }
+      .section { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="cover" id="cover">
+      <div class="cover-content">
+        <div class="eyebrow">Professional Portfolio</div>
+        <h1>Abdulrahman Alotaibi</h1>
+        <div class="subtitle">PharmD | Registered Pharmacist | SPLE Passed</div>
+        <p>
+          A motivated PharmD graduate with diverse internship experience across cardiology, critical care, internal medicine, ambulatory care, inpatient and outpatient pharmacy, drug information, pharmacy administration, and community pharmacy. Passionate about evidence-based practice, medication safety, clinical decision-making, and continuous professional development.
+        </p>
+        <div class="contact-grid">
+          <div class="contact-item"><strong>Email:</strong><br />[Add your email]</div>
+          <div class="contact-item"><strong>Phone:</strong><br />[Add your phone number]</div>
+          <div class="contact-item"><strong>LinkedIn:</strong><br />[Add your LinkedIn URL]</div>
+          <div class="contact-item"><strong>Location:</strong><br />Saudi Arabia</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="toc">
+      <h2 class="section-title">Table of Contents</h2>
+      <div class="toc">
+        <a href="#profile">Professional Profile</a>
+        <a href="#highlights">Career Highlights</a>
+        <a href="#education">Education & Licensure</a>
+        <a href="#rotations">Clinical Rotations</a>
+        <a href="#interventions">Clinical Interventions</a>
+        <a href="#research">Research & Presentations</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#skills">Skills</a>
+        <a href="#recommendations">Recommendations</a>
+      </div>
+    </section>
+
+    <section class="section" id="profile">
+      <h2 class="section-title">Professional Profile</h2>
+      <p>
+        I am a PharmD graduate and registered pharmacist with strong exposure to hospital pharmacy practice, clinical pharmacy services, medication therapy review, patient counseling, and multidisciplinary healthcare environments. Throughout my internship year, I gained practical experience in high-acuity and patient-centered settings, including Adult Cardiology, Critical Care, Internal Medicine, Ambulatory Care, Inpatient Pharmacy, Outpatient Pharmacy, Drug Information, Pharmacy Administration, and Community Pharmacy.
+      </p>
+      <p>
+        My professional interests include cardiovascular pharmacotherapy, medication safety, clinical interventions, evidence-based practice, and pharmaceutical care. I aim to contribute to healthcare teams by combining clinical knowledge, communication skills, and a patient-centered approach.
+      </p>
+    </section>
+
+    <section class="section" id="highlights">
+      <h2 class="section-title">Career Highlights</h2>
+      <div class="highlights">
+        <div class="highlight-card"><strong>SPLE</strong>Passed Saudi Pharmacist Licensure Examination</div>
+        <div class="highlight-card"><strong>PharmD</strong>Doctor of Pharmacy graduate</div>
+        <div class="highlight-card"><strong>50+</strong>Documented clinical interventions using Epic</div>
+        <div class="highlight-card"><strong>SIPHA</strong>Research presentation experience</div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <h2 class="section-title">Education & Licensure</h2>
+      <div class="two-col">
+        <div class="entry">
+          <h3>Doctor of Pharmacy, PharmD</h3>
+          <div class="meta">Shaqra University, College of Pharmacy</div>
+          <p>Completed academic and experiential training in pharmaceutical sciences, clinical pharmacy, therapeutics, patient care, and pharmacy practice.</p>
+        </div>
+        <div class="entry">
+          <h3>Professional Licensure</h3>
+          <div class="meta">Saudi Commission for Health Specialties</div>
+          <ul>
+            <li>Saudi Pharmacist Licensure Examination: Passed</li>
+            <li>SCFHS classification/registration: [Add status or number if preferred]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rotations">
+      <h2 class="section-title">Clinical Rotations & Internship Experience</h2>
+
+      <div class="timeline-item">
+        <h3>Adult Cardiology | Prince Sultan Cardiac Center</h3>
+        <div class="meta">Clinical rotation experience</div>
+        <ul>
+          <li>Participated in cardiology and CCU-related patient care discussions.</li>
+          <li>Reviewed pharmacotherapy plans for cardiovascular conditions including ACS, heart failure, antithrombotic therapy, and post-procedure management.</li>
+          <li>Provided patient counseling and supported medication-related decision-making under supervision.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Critical Care Unit | Prince Sultan Cardiac Center</h3>
+        <div class="meta">Clinical rotation experience</div>
+        <ul>
+          <li>Observed and contributed to medication therapy assessment in critically ill patients.</li>
+          <li>Reviewed renal dosing, anticoagulation, antimicrobial therapy, and high-alert medications.</li>
+          <li>Strengthened skills in prioritizing pharmacotherapy problems in acute care settings.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Internal Medicine | King Saud Medical City</h3>
+        <div class="meta">Clinical rotation experience</div>
+        <ul>
+          <li>Participated in internal medicine rounds and patient case discussions.</li>
+          <li>Reviewed cases involving infectious diseases, stroke, diabetes emergencies, hypertension, anemia, renal dysfunction, and other common internal medicine conditions.</li>
+          <li>Prepared and discussed SOAP notes, case presentations, and pharmacotherapy recommendations.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Ambulatory Care</h3>
+        <div class="meta">Clinical rotation experience</div>
+        <ul>
+          <li>Gained experience in chronic disease management and outpatient medication follow-up.</li>
+          <li>Focused on patient education, adherence, lifestyle counseling, and monitoring parameters.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Inpatient, Outpatient, Drug Information & Pharmacy Administration</h3>
+        <div class="meta">Hospital pharmacy experience</div>
+        <ul>
+          <li>Developed practical understanding of medication dispensing, formulary processes, medication safety, and pharmacy workflow.</li>
+          <li>Handled drug information inquiries and supported evidence-based answers under supervision.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Community Pharmacy</h3>
+        <div class="meta">Community pharmacy practice</div>
+        <ul>
+          <li>Provided patient counseling, OTC recommendations, prescription screening, and medication education.</li>
+          <li>Strengthened communication skills and patient-centered pharmacy practice.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="interventions">
+      <h2 class="section-title">Clinical Interventions & Practice Impact</h2>
+      <p>
+        During clinical training, I documented and discussed multiple pharmacist-led interventions, including medication optimization, dose adjustment, medication reconciliation, therapeutic duplication prevention, patient counseling, and safety-related recommendations.
+      </p>
+      <ul>
+        <li>Documented more than 50 clinical interventions using Epic.</li>
+        <li>Identified and helped resolve medication discrepancies before discharge.</li>
+        <li>Reviewed anticoagulation, antiplatelet therapy, renal dose adjustments, antimicrobial therapy, and cardiovascular medications.</li>
+        <li>Practiced structured case assessment using SOAP format and evidence-based references.</li>
+      </ul>
+      <div class="note">
+        Patient identifiers and protected health information should never be included in this portfolio. Add only de-identified intervention summaries.
+      </div>
+    </section>
+
+    <section class="section" id="research">
+      <h2 class="section-title">Research, Publications & Presentations</h2>
+      <div class="entry">
+        <h3>Published Research</h3>
+        <div class="meta">Add full citation here</div>
+        <p>
+          Contributed as a co-author to a published research article. Add the final citation, DOI, journal name, volume, issue, pages, and publication year.
+        </p>
+      </div>
+      <div class="entry">
+        <h3>Conference Presentation</h3>
+        <div class="meta">Saudi International Pharmaceutical Conference, SIPHA</div>
+        <p>
+          Presented research work at SIPHA, demonstrating scientific communication, academic presentation, and professional engagement within the pharmacy field.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="certifications">
+      <h2 class="section-title">Certifications & Professional Development</h2>
+      <div class="two-col">
+        <div>
+          <h3>Selected Certifications</h3>
+          <ul>
+            <li>Basic Life Support, BLS: [Add provider and date]</li>
+            <li>McKinsey.org Forward Program: Completed</li>
+            <li>NIH-related certifications: [Add specific titles]</li>
+            <li>Continuing education certificates: [Add selected high-value courses]</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Professional Engagement</h3>
+          <ul>
+            <li>SIPHA volunteer experience: Scientific Affairs</li>
+            <li>Conference and community activity participation</li>
+            <li>Research presentation and professional networking</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <h2 class="section-title">Skills</h2>
+      <h3>Clinical Skills</h3>
+      <div class="tag-list">
+        <span class="tag">Medication Therapy Review</span>
+        <span class="tag">Medication Reconciliation</span>
+        <span class="tag">Patient Counseling</span>
+        <span class="tag">Clinical Interventions</span>
+        <span class="tag">SOAP Notes</span>
+        <span class="tag">Evidence-Based Practice</span>
+        <span class="tag">Cardiovascular Pharmacotherapy</span>
+        <span class="tag">Renal Dose Adjustment</span>
+      </div>
+      <h3>Technical & Professional Skills</h3>
+      <div class="tag-list">
+        <span class="tag">Epic</span>
+        <span class="tag">Drug Information</span>
+        <span class="tag">Literature Review</span>
+        <span class="tag">Scientific Presentation</span>
+        <span class="tag">Teamwork</span>
+        <span class="tag">Communication</span>
+        <span class="tag">Time Management</span>
+        <span class="tag">Microsoft Office</span>
+      </div>
+    </section>
+
+    <section class="section" id="recommendations">
+      <h2 class="section-title">Letters of Recommendation & References</h2>
+      <p>
+        Letters of recommendation are available upon request. Selected recommendation letters may be attached as appendices in the PDF version of this portfolio.
+      </p>
+      <ul>
+        <li>Cardiology / CCU preceptor recommendation: [Add name and institution if you want]</li>
+        <li>Additional clinical preceptors: [Add names if approved]</li>
+      </ul>
+    </section>
+
+    <section class="section" id="appendix">
+      <h2 class="section-title">Appendix Checklist</h2>
+      <p>Add these documents as links or attachments when converting this portfolio to PDF:</p>
+      <ul>
+        <li>Updated CV</li>
+        <li>SCFHS classification / registration</li>
+        <li>SPLE result or certificate</li>
+        <li>Academic transcript, if requested</li>
+        <li>Certificates and professional development courses</li>
+        <li>Research publication PDF or DOI link</li>
+        <li>SIPHA presentation proof or certificate</li>
+        <li>Letters of recommendation</li>
+      </ul>
+    </section>
+
+    <div class="footer">
+      © 2026 Abdulrahman Alotaibi. Professional Portfolio.
+    </div>
+  </main>
+</body>
+</html>
